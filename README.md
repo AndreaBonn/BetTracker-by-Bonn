@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <a href="README.it.md">Italiano</a> · <a href="SECURITY.md">Security</a>
+  <a href="README.it.md">Italiano</a> · <a href="GUIDE.md">User Guide</a> · <a href="SECURITY.md">Security</a>
 </p>
 
 <p align="center">
@@ -45,6 +45,7 @@
 - [Tech Stack](#tech-stack)
 - [Privacy and Security](#privacy-and-security)
 - [License](#license)
+- [Support](#support)
 - [Author](#author)
 - [Support the project](#support-the-project)
 
@@ -54,66 +55,68 @@
 
 Bet Tracker is a personal sports betting tracker that helps you understand your betting habits through data. It does not encourage gambling. It gives you a clear, honest picture of your results so you can make informed decisions.
 
-Whether you bet for real or just want to simulate without risking money, Bet Tracker keeps everything in one place: your bet slips, your bookmaker balances, your performance stats, and AI-powered analysis.
+Whether you bet with real money or just want to simulate without risk, Bet Tracker keeps everything in one place: your bet slips, bookmaker accounts, performance statistics and AI-powered analysis.
+
+This page introduces the app. Step-by-step instructions, special cases (cash out, refunds, starting balance, CSV format) and answers to common problems are in the **[User Guide](GUIDE.md)**.
 
 ---
 
 ## Features
 
 ### New Bet Slip
-Create single or accumulator bets with full details: teams, sport, competition, bet type, odds, stake, and bookmaker. Choose between **Real** (actual money) and **Virtual** (simulation) mode.
+Create single or multiple bets with teams, sport, competition, bet type, odds, stake and bookmaker. The app computes total odds and potential winnings for you. Choose between **Real** (real money) and **Virtual** (simulation) mode, and say whether you paid from the bookmaker account or in cash.
 
 <p align="center">
   <img src="assets/screenshots/03-nuova-schedina.png" alt="New bet slip form" width="720" />
 </p>
 
-### Screenshot Import (AI-powered)
-Take a photo of your bet slip from any bookmaker app. Bet Tracker uses **Gemini AI** to extract all matches, odds, stake, and bookmaker name automatically, so you skip the manual entry.
+### Import from photo (AI)
+Take a picture of the receipt or a screenshot from your bookmaker's app. Bet Tracker uses **Gemini AI** to read matches, odds, stake and bookmaker and fills in the form: you check the data and save.
 
-### History
-Browse all your bet slips with filters by status (Won / Lost / Pending), mode (Real / Virtual), and bookmaker. Update outcomes, record actual winnings, or share slips with friends via a unique public link.
+### History and automatic results
+Browse all your bet slips with filters for status (Won, Lost, Pending, Voided), mode and bookmaker. Mark each match with one tap, or let the app look up results by itself while it is open (requires a Gemini key). The app computes the winnings; for bet slips closed early you can record a **cash out**.
 
 <p align="center">
   <img src="assets/screenshots/04-storico.png" alt="Bet slip history with filters" width="720" />
 </p>
 
 ### Statistics
-Three dedicated tabs give you a complete performance overview:
+Three tabs give you a complete performance overview:
 
 | Tab | What it shows |
 |-----|---------------|
-| **Balance** | Current balance per bookmaker, total P&L, deposit/withdrawal history |
-| **Statistics** | Total bets, win rate, ROI, invested vs won, bankroll trend chart, odds distribution chart |
-| **Insights** | Performance by odds range, single vs accumulator comparison, 7/30-day rolling profit chart, best & worst bets, win/loss streaks, expected vs actual win rate |
+| **Bookmaker accounts** | Balance per bookmaker, profit and loss, deposits and withdrawals |
+| **Summary** | Total bet slips, win rate, ROI, staked vs won, bankroll trend, odds distribution |
+| **Insights** | Performance by odds range, single vs multiple, profit over the last 7 and 30 days, best and worst bet, win and loss streaks, expected vs actual win rate |
 
 <p align="center">
-  <img src="assets/screenshots/05-saldo.png" alt="Balance per bookmaker" width="49%" />
+  <img src="assets/screenshots/05-saldo.png" alt="Bookmaker accounts" width="49%" />
   <img src="assets/screenshots/07-insights.png" alt="Performance insights" width="49%" />
 </p>
 
-### AI Chat Assistant
-Ask questions about your data in natural language. Powered by **Gemini 2.5 Flash**, the assistant analyzes your real betting history and answers questions like:
-- *"How am I performing on football vs basketball?"*
-- *"What's my ROI on accumulators above 3.00 odds?"*
+### AI Chat
+Ask questions about your data in plain language. The assistant, based on **Gemini**, analyses your statistics and answers questions like:
+- *"How am I doing on football compared to basketball?"*
+- *"What's my ROI on multiples with odds above 3.00?"*
 - *"Compare my results across bookmakers"*
 
-The AI only analyzes your data. It never gives betting tips or predictions.
+The AI only analyses your data. It never gives betting tips or predictions.
 
 <p align="center">
-  <img src="assets/screenshots/08-chat.png" alt="AI chat assistant" width="720" />
+  <img src="assets/screenshots/08-chat.png" alt="AI Chat assistant" width="720" />
 </p>
 
 ### Share Bet Slips
-Generate a shareable public link for any bet slip. Friends can view match details, odds, and results without an account. A visit counter tracks how many people have seen it.
+Generate a public link for any bet slip. People who open it see matches, odds, stake and result without an account, but not your name. A counter shows how many times it was opened, and you can disable the link at any time.
 
 ### Settings
-- **Profile**: Google account info and logout
-- **Gemini API Key**: configure your free key for AI features (screenshot import + chat)
-- **Notifications**: push notification toggle
-- **Preferences**: currency (EUR/USD/GBP), auto-refresh results
-- **Language**: English and Italian with automatic browser detection
-- **Data Management**: export to CSV or Excel, import from CSV, full JSON backup and restore, archive old slips
-- **Account Deletion**: permanently delete all data with double confirmation
+- **Profile**: account info and logout
+- **Automatic results (Gemini)**: your free key for photo import, automatic results and chat
+- **Notifications**: a browser notice when a bet slip settles, while the app is open
+- **Preferences**: currency (EUR/USD/GBP), automatic result updates
+- **Language**: Italian and English, following the browser language
+- **Data Management**: Excel and CSV export, CSV import, JSON backup and restore, archiving of old bet slips
+- **Danger Zone**: delete the account and all data, with double confirmation
 
 <p align="center">
   <img src="assets/screenshots/09-impostazioni.png" alt="Settings page" width="720" />
@@ -123,47 +126,49 @@ Generate a shareable public link for any bet slip. Friends can view match detail
 
 ## How to Use It
 
+The essential steps. Each one has its own section in the [User Guide](GUIDE.md).
+
 ### Try the Demo
-Want to look around before signing in? Open [bet-tracker-by-bonn.web.app](https://bet-tracker-by-bonn.web.app) and tap **Try the demo** on the sign-in screen. The app opens with sample bet slips, bookmakers and stats already filled in, so you can browse every page and add your own test slips.
+Open [bet-tracker-by-bonn.web.app](https://bet-tracker-by-bonn.web.app) and tap **Try the demo** on the sign-in screen. The app opens with sample bet slips, bookmakers and statistics: you can browse every page and add test bet slips.
 
-- No account and no Google sign-in needed
-- Sample data lives only in your browser tab and disappears when you close it
-- Features that need an account, like the AI assistant, show a sign-up prompt instead
-
-When you are ready, tap **Sign up** in the demo banner to start with your own data.
+- No account needed
+- Sample data lives only in that browser tab and disappears when you close it; it does not move to the account you create later
+- Photo import, automatic results, sharing and chat show an invitation to sign up
 
 ### 1. Sign In
-Open [bet-tracker-by-bonn.web.app](https://bet-tracker-by-bonn.web.app) and sign in with your Google account. No registration form, no email verification.
+Sign in with **Google** or sign up with **email and password**. On first sign-in a short walkthrough asks whether you want automatic results and notifications.
 
 ### 2. Set Up Your AI Key (Optional)
-Go to **Settings** and paste your free Gemini API key (get one at [aistudio.google.com](https://aistudio.google.com)). This unlocks the screenshot import feature and the AI chat assistant.
+In **Settings**, box **Automatic results (Gemini)**, paste your free key (create it at [aistudio.google.com](https://aistudio.google.com)), tap **Test key** then **Save key**. It unlocks photo import, automatic results and chat. [How to get it and what data is sent to Google](GUIDE.md#11-the-gemini-key).
 
-### 3. Add Your First Bet Slip
-- Tap **New Bet Slip**
-- Choose **Real** or **Virtual** mode
-- Add one or more matches with sport, teams, bet type, and odds
-- Enter your stake and bookmaker
-- Save
+### 3. Record the Money on Your Accounts
+In **Stats > Bookmaker accounts** tap **Top-up** for each bookmaker. Balances start at zero: if you already had money on the account, enter it as a first top-up.
 
-Alternatively, use **Import from Photo** to let the AI read your bookmaker's screenshot.
+### 4. Add Your First Bet Slip
+- Tap **New**
+- Choose **Real** or **Virtual**
+- Add one or more matches with sport, teams, bet type, pick and odds
+- Enter stake and bookmaker, and choose **From the bookmaker account** or **In cash**
+- Tap **Save Bet Slip**
 
-### 4. Track Your Results
-When a bet resolves, go to **History**, update its status (Won/Lost), and enter the actual payout. Your stats and balance update automatically.
+Or use **Import from photo** and check the data read by the AI before saving.
 
-### 5. Manage Your Bankroll
-In **Statistics > Balance**, register deposits and withdrawals for each bookmaker. Bet Tracker calculates your net profit per bookmaker and overall.
+### 5. Settle Your Bets
+With automatic updates on, the app looks up outcomes by itself while it is open. Otherwise, in **History**, tap **Won** or **Lost** on each match. Winnings, balances and statistics update by themselves. [Cash out, refunds and voided matches](GUIDE.md#6-settle-a-bet-slip).
 
 ### 6. Analyze Your Performance
-Check **Statistics** and **Insights** to see where you win, where you lose, and how your strategy evolves over time.
+Open **Stats** to see where you win, where you lose and how your strategy changes over time.
 
 ### 7. Install as App (Optional)
-Bet Tracker is a PWA. On mobile, tap "Add to Home Screen" for a native app experience. It works offline for browsing your data.
+Bet Tracker is a PWA. On iPhone: Safari, Share button, **Add to Home Screen**. On Android: Chrome, menu, **Install app**. It also works offline: you can browse your data and add bet slips, which are sent when you are back online.
 
 <p align="center">
-  <img src="assets/screenshots/10-mobile-saldo.png" alt="Mobile balance view" width="270" />
+  <img src="assets/screenshots/10-mobile-saldo.png" alt="Balance view on mobile" width="270" />
   &nbsp;&nbsp;
-  <img src="assets/screenshots/11-mobile-stats.png" alt="Mobile statistics view" width="270" />
+  <img src="assets/screenshots/11-mobile-stats.png" alt="Statistics view on mobile" width="270" />
 </p>
+
+> **Good to know**: won or lost bet slips created more than 2 months ago are slimmed down automatically (outcome, stakes and odds stay; team names, notes and share link are removed). To keep everything, save a backup copy from time to time. [Details](GUIDE.md#14-automatic-archiving-of-old-bet-slips).
 
 ---
 
@@ -172,8 +177,8 @@ Bet Tracker is a PWA. On mobile, tap "Add to Home Screen" for a native app exper
 | Requirement | Details |
 |-------------|---------|
 | **Browser** | Any modern browser (Chrome, Safari, Firefox, Edge) |
-| **Account** | Google account for authentication |
-| **AI Features** | Free Gemini API key ([get one here](https://aistudio.google.com)) |
+| **Account** | Google account or email and password (not needed for the demo) |
+| **AI Features** | Free Gemini API key ([get one here](https://aistudio.google.com)), within the daily limits of Google's free tier |
 | **Cost** | Completely free |
 
 ---
@@ -187,26 +192,28 @@ Bet Tracker is a single-page application built with:
 | **Frontend** | React 18, TypeScript 5.6, Vite 6 |
 | **Styling** | Tailwind CSS 3, shadcn/ui components, Lucide icons |
 | **State** | Zustand (global), React Query (server state) |
-| **Backend** | Firebase Authentication (Google OAuth), Cloud Firestore (database), Firebase Hosting |
-| **AI** | Google Gemini 2.5 Flash (chat + vision OCR) |
+| **Backend** | Firebase Authentication (Google and email), Cloud Firestore (database), Firebase Hosting |
+| **AI** | Google Gemini Flash models (chat, receipt reading, result lookup with Google Search) |
 | **Charts** | Recharts |
 | **Forms** | React Hook Form + Zod validation |
-| **i18n** | i18next with browser language detection |
+| **i18n** | i18next with automatic browser language detection |
 | **PWA** | vite-plugin-pwa, Service Worker, offline support |
 | **Data Export** | CSV, XLSX (SheetJS), JSON backup/restore |
 
 ### Architecture Highlights
-- **Mobile-first responsive design** with dark theme
-- **Row-level security** via Firestore rules, so users can only access their own data
-- **Client-side key storage**: Gemini API keys are stored in the user's Firestore profile, never exposed to other users
-- **Offline-capable**: IndexedDB caching via `idb` for offline browsing
-- **Zero backend code**: serverless architecture on Firebase
+- **Mobile-first responsive design** with dark and light theme
+- **Data isolation** through Firestore rules: each user reads and writes only their own data
+- **Gemini key in the user profile**: stored in the user's Firestore document, readable only by them; Gemini calls start from the browser
+- **Offline support**: local cache and change queue in IndexedDB, synced when the connection is back
+- **No servers of its own**: the app talks directly to Firebase and the Gemini API
 
 ---
 
 ## Privacy and Security
 
-Your data is yours. Bet Tracker stores everything in your personal Firebase account, protected by Google authentication and Firestore security rules. No one, including the developer, can access your betting data.
+Your data is stored in the app's Firebase database, tied to your account and protected by Firestore security rules: no other user can read it. As with any Firebase app, the project owner has technical access to the database through the Google console.
+
+When you use the AI features, the data they need (the receipt photo, the matches to check, the summary for the chat) is sent to Google with your Gemini key. [Exactly what is sent](GUIDE.md#what-data-goes-to-google).
 
 For full details, see the [Security Policy](SECURITY.md).
 
@@ -215,6 +222,12 @@ For full details, see the [Security Policy](SECURITY.md).
 ## License
 
 This project is released under a [custom license](LICENSE). The app is free to use for personal purposes.
+
+---
+
+## Support
+
+For bugs, questions or ideas, open a report in the [Issues](https://github.com/AndreaBonn/BetTracker-by-Bonn/issues). For vulnerabilities, follow the [Security Policy](SECURITY.md#reporting-a-vulnerability).
 
 ---
 
